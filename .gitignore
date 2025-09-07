@@ -1,0 +1,35 @@
+https://github.com/muskansingh1466/Task.githttps://github.com/muskansingh1466/Task.git
+#include <iostream>
+#include <cstdlib>   // for rand() and srand()
+#include <ctime>     // for time()
+
+using namespace std;
+
+int main() {
+    // Seed the random number generator
+    srand(time(0));
+    int numberToGuess = rand() % 100 + 1; // Random number between 1 and 100
+    int userGuess;
+    int attempts = 0;
+
+    cout << "===== NUMBER GUESSING GAME =====\n";
+    cout << "I have picked a number between 1 and 100.\n";
+    cout << "Try to guess it!\n\n";
+
+    // Loop until the user guesses the correct number
+    do {
+        cout << "Enter your guess: ";
+        cin >> userGuess;
+        attempts++;
+
+        if (userGuess > numberToGuess) {
+            cout << "Too high! Try again.\n";
+        } else if (userGuess < numberToGuess) {
+            cout << "Too low! Try again.\n";
+        } else {
+            cout << "🎉 Congratulations! You guessed it in " << attempts << " attempts.\n";
+        }
+    } while (userGuess != numberToGuess);
+
+    return 0;
+}
